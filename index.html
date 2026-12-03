@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211b2c">
+<title>A Secret Birthday ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#211b2c;color:#fff;font-family:Poppins,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.screen{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px;position:relative;overflow:hidden}
+.glow{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(100px);opacity:.22;pointer-events:none}
+.g1{background:#c16b94;top:-100px;left:-100px}
+.g2{background:#8b75c8;bottom:-100px;right:-100px}
+.eyebrow{color:#e9b8c9;font-size:10px;letter-spacing:4px;margin-bottom:15px}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:400}
+.lock-card{width:100%;max-width:370px;padding:38px 25px;border:1px solid #ffffff20;background:#ffffff0c;backdrop-filter:blur(20px);border-radius:28px;text-align:center;z-index:2;box-shadow:0 20px 80px #0005}
+.lock-icon{font-size:45px;margin-bottom:20px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.lock-card h1{font-size:42px}
+.subtitle{font-size:12px;color:#c7b9c8;margin:12px 0 25px}
+.pin-display{display:flex;justify-content:center;gap:17px;margin:25px 0}
+.pin-dot{width:13px;height:13px;border:1px solid #e9b8c9;border-radius:50%}
+.pin-dot.active{background:#e9b8c9;box-shadow:0 0 12px #e9b8c9}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:250px;margin:auto}
+.key{height:55px;border:1px solid #ffffff20;background:#ffffff0b;color:white;border-radius:14px;font-size:18px}
+.key:active{background:#e9b8c9;color:#211b2c}
+.error{color:#ff9eaf;font-size:11px;margin-top:15px;min-height:18px}
+.primary-btn{border:0;background:linear-gradient(120deg,#eac2d0,#d5a5bd);color:#30202e;border-radius:40px;padding:15px 30px;font-size:12px;letter-spacing:1px;box-shadow:0 8px 30px #dba8c533;transition:.3s}
+.primary-btn:active{transform:scale(.96)}
+.welcome-content{text-align:center;max-width:600px;z-index:2}
+.welcome-content h1{font-size:clamp(55px,12vw,90px);color:#f7dce5;line-height:1}
+.welcome-content p{font-size:13px;color:#c8b8c9;line-height:2;margin:22px 0 35px}
+.welcome-heart{font-size:50px;margin-bottom:25px}
+.welcome-sub{color:#e9b8c9!important;font-family:'Cormorant Garamond',serif;font-size:22px!important}
+.letter-wrapper{width:100%;max-width:550px;text-align:center;z-index:2}
+.letter-wrapper h2{font-size:45px;margin:15px 0 30px;color:#f3d2de}
+.envelope-area{height:220px;display:flex;justify-content:center;align-items:center;perspective:1000px}
+.envelope{width:260px;height:165px;background:#e7b8c7;position:relative;border-radius:5px;cursor:pointer;box-shadow:0 20px 60px #0005;transition:.7s}
+.envelope:before{content:"";position:absolute;inset:0;background:#dba5b9;clip-path:polygon(0 0,50% 55%,100% 0);transform-origin:top;transition:transform .8s;z-index:3}
+.envelope:after{content:"";position:absolute;inset:0;background:#f0cbd6;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:2}
+.envelope.opened:before{transform:rotateX(180deg)}
+.envelope.opened{opacity:0;transform:translateY(70px) scale(.8);pointer-events:none}
+.seal{position:absolute;top:68px;left:50%;transform:translateX(-50%);z-index:4;font-size:35px}
+.open-hint{color:#cdbbc9;font-size:12px;margin:10px 0 25px}
+.paper{display:none;background:#fff8ef;color:#57444a;border-radius:5px;padding:35px 28px;text-align:left;box-shadow:0 20px 70px #0005;animation:reveal .9s ease forwards;position:relative;border:1px solid #ead7c5}
+@keyframes reveal{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #ddc6b0;pointer-events:none}
+.paper-content{position:relative;z-index:1}
+.paper .date{text-align:right;font-size:10px;color:#a58b91;letter-spacing:2px}
+.paper h2{font-size:34px;color:#a46c80;margin:22px 0}
+.letter-text{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.85;white-space:pre-wrap}
+.heart-divider{text-align:center;margin:20px 0;color:#c78ca1;font-size:20px}
+.signature{text-align:right;font-family:'Cormorant Garamond',serif;font-size:24px;color:#a46c80;margin-top:25px}
+.final-content{text-align:center;max-width:600px;z-index:2}
+.big-heart{font-size:65px;animation:pulse 2s infinite}
+.final-content h1{font-size:clamp(48px,10vw,75px);color:#f3d2de;margin:20px 0}
+.final-content p{color:#cbb9cb;font-size:13px;line-height:2}
+.credit{position:absolute;bottom:25px;text-align:center;width:100%;font-family:'Cormorant Garamond',serif;font-size:19px;color:#e9b8c9;letter-spacing:1px}
+footer{position:absolute;bottom:18px;width:100%;text-align:center;color:#a895a9;font-size:9px;letter-spacing:2px}
+.particle{position:fixed;bottom:-30px;color:#e9b8c9;pointer-events:none;animation:float 9s linear forwards;z-index:10}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@media(max-width:400px){.paper{padding:27px 20px}.letter-text{font-size:18px}.letter-wrapper h2{font-size:36px}.lock-card{padding:30px 18px}}
+</style>
+</head>
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<section class="screen" id="lockScreen">
+ <div class="lock-card">
+  <div class="lock-icon">🔐</div>
+  <div class="eyebrow">A LITTLE SECRET</div>
+  <h1>Something Special</h1>
+  <p class="subtitle">A little surprise is waiting for you...</p>
+  <div class="pin-display">
+   <span class="pin-dot"></span><span class="pin-dot"></span>
+   <span class="pin-dot"></span><span class="pin-dot"></span>
+  </div>
+  <div class="keypad">
+   <button class="key" onclick="press(1)">1</button>
+   <button class="key" onclick="press(2)">2</button>
+   <button class="key" onclick="press(3)">3</button>
+   <button class="key" onclick="press(4)">4</button>
+   <button class="key" onclick="press(5)">5</button>
+   <button class="key" onclick="press(6)">6</button>
+   <button class="key" onclick="press(7)">7</button>
+   <button class="key" onclick="press(8)">8</button>
+   <button class="key" onclick="press(9)">9</button>
+   <button class="key" onclick="erase()">⌫</button>
+   <button class="key" onclick="press(0)">0</button>
+   <button class="key" onclick="clearPin()">C</button>
+  </div>
+  <div class="error" id="error"></div>
+ </div>
+</section>
+
+<section class="screen hidden" id="welcomeScreen">
+ <div class="welcome-content">
+  <div class="welcome-heart">♡</div>
+  <div class="eyebrow">A SPECIAL DAY · A SPECIAL PERSON</div>
+  <h1>Happy Birthday!</h1>
+  <p class="welcome-sub">A little surprise, made with love.</p>
+  <p>Some surprises are made with words,<br>some with love, and some with memories.<br>This little surprise is just for you.</p>
+  <button class="primary-btn" onclick="showLetter()">OPEN YOUR SURPRISE ♡</button>
+ </div>
+ <footer>MADE WITH LOVE ♡</footer>
+</section>
+
+<section class="screen hidden" id="letterScreen">
+ <div class="letter-wrapper">
+  <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+  <h2>A Special Letter</h2>
+  <div class="envelope-area">
+   <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="seal">♡</div>
+   </div>
+  </div>
+  <p class="open-hint" id="openHint">Tap the envelope to open your letter ✨</p>
+
+  <div class="paper" id="paper">
+   <div class="paper-content">
+    <div class="date">A SPECIAL DAY ♡</div>
+    <h2>Meri pyari dost, ♡</h2>
+    <div class="letter-text">Happy Birthday! 🎀❤️
+
+Aap meri life ki bahut special friend ho. Chahe hum door hain aur har special moment saath celebrate nahi kar paate, par hamari dosti mere liye hamesha important rahegi.
+
+Aap hamesha khush raho, smile karti raho aur apne saare dreams achieve karo. Aapko life mein bahut saari happiness, success aur pyaar mile. Kabhi apni value par doubt mat karna, aap bahut achhi aur special ho.
+
+Bas aise hi hamari dosti hamesha bani rahe. Jaldi milkar saari baatein face to face karenge. Aapka birthday bahut special ho!
+
+Happy Birthday once again, dear friend! 🥹❤️</div>
+    <div class="heart-divider">♡ ♡ ♡</div>
+    <div class="signature">Lots of love and warm wishes,<br>Aapki pyari dost Amrita ♡</div>
+   </div>
+  </div>
+
+  <button class="primary-btn hidden" id="continueBtn" onclick="showFinal()" style="margin-top:25px">ONE MORE SURPRISE ♡</button>
+ </div>
+</section>
+
+<section class="screen hidden" id="finalScreen">
+ <div class="final-content">
+  <div class="big-heart">💗</div>
+  <div class="eyebrow">WITH LOTS OF LOVE</div>
+  <h1>Stay Happy Always!</h1>
+  <p>May your life always be filled with<br>beautiful moments, endless smiles<br>and wonderful memories.</p>
+  <p style="margin-top:25px;color:#e9b8c9">Happy Birthday Once Again! 🎀</p>
+ </div>
+ <div class="credit">Made by Amrita ♡</div>
+</section>
+
+<script>
+let enteredPin="";
+const correctPin="0412";
+const dots=document.querySelectorAll(".pin-dot");
+
+function updateDots(){
+ dots.forEach((dot,i)=>dot.classList.toggle("active",i<enteredPin.length));
+}
+
+function press(n){
+ if(enteredPin.length>=4)return;
+ enteredPin+=n;
+ updateDots();
+ if(enteredPin.length===4)setTimeout(checkPin,250);
+}
+
+function erase(){
+ enteredPin=enteredPin.slice(0,-1);
+ updateDots();
+ document.getElementById("error").textContent="";
+}
+
+function clearPin(){
+ enteredPin="";
+ updateDots();
+ document.getElementById("error").textContent="";
+}
+
+function checkPin(){
+ if(enteredPin===correctPin){
+  document.getElementById("lockScreen").classList.add("hidden");
+  document.getElementById("welcomeScreen").classList.remove("hidden");
+  startParticles();
+ }else{
+  document.getElementById("error").textContent="Incorrect PIN. Please try again ♡";
+  enteredPin="";
+  updateDots();
+ }
+}
+
+function showLetter(){
+ document.getElementById("welcomeScreen").classList.add("hidden");
+ document.getElementById("letterScreen").classList.remove("hidden");
+}
+
+function openEnvelope(){
+ const envelope=document.getElementById("envelope");
+ if(envelope.classList.contains("opened"))return;
+ envelope.classList.add("opened");
+ document.getElementById("openHint").textContent="Your special letter is here ♡";
+ setTimeout(()=>{
+  envelope.style.display="none";
+  document.getElementById("paper").style.display="block";
+  document.getElementById("continueBtn").classList.remove("hidden");
+ },750);
+}
+
+function showFinal(){
+ document.getElementById("letterScreen").classList.add("hidden");
+ document.getElementById("finalScreen").classList.remove("hidden");
+}
+
+let particlesStarted=false;
+function startParticles(){
+ if(particlesStarted)return;
+ particlesStarted=true;
+ const symbols=["♡","✦","✧","♥","✨"];
+ setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="particle";
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+"%";
+  p.style.fontSize=(12+Math.random()*15)+"px";
+  p.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+ },700);
+}
+</script>
+</body>
+</html>
